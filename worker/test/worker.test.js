@@ -27,3 +27,27 @@ test('returns CORS headers only for the configured origin', async () => {
  const r=await worker.fetch(new Request('https://worker.test/health',{headers:{Origin:'https://mhsupto7860.github.io'}}),env);
  assert.equal(r.headers.get('Access-Control-Allow-Origin'),'https://mhsupto7860.github.io');
 });
+
+test('extracts readable HTML into Markdown and metadata', async () => {
+ const originalFetch=globalThis.fetch;
+ globalThis.fetch=async (input) => new Response(`<!doctype html><html><head><title>Test article</title><meta name="description" content="A test page"></head><body><article><h1>Readable heading</h1><p>This is a useful paragraph for extraction.</p><ul><li>First item</li><li>Second item</li></ul></article></body></html>`,{status:200,headers:{'Content-Type':'text/html; charset=utf-8'}});
+ try {
+  const r=await worker.fetch(new Request('https://worker.test/api/extract',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://mhsupto7860.github.io'},body:JSON.stringify({url:'https://example.com/article'})}),env);
+  assert.equal(r.status,200);
+  const payload=await r.json();
+  assert.equal(payload.success,true);
+  assert.equal(payload.data.title,'Test article');
+  assert.match(payload.data.markdown,/Readable heading/);
+  assert.match(payload.data.content,/useful paragraph/);
+  assert.ok(payload.data.wordCount>0);
+ } finally { globalThis.fetch=originalFetch; }
+});
+test('rejects a non-HTML source response', async () => {
+ const originalFetch=globalThis.fetch;
+ globalThis.fetch=async()=>new Response('not html',{status:200,headers:{'Content-Type':'text/plain'}});
+ try {
+  const r=await worker.fetch(new Request('https://worker.test/api/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:'https://example.com/data'})}),env);
+  assert.equal(r.status,400);
+  assert.match((await r.json()).error,/HTML page/);
+ } finally { globalThis.fetch=originalFetch; }
+});
