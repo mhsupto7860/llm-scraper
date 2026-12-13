@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a focused improvement to LLM Scraper.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: Explain the use case or limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the improvement you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional alternatives or workarounds.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Project principles
+      options:
+        - label: This request can work without a paid AI API or mandatory paid service.
+          required: false
+        - label: This request does not involve bypassing logins, paywalls, CAPTCHAs, or access controls.
+          required: false
