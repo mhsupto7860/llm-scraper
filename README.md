@@ -34,6 +34,7 @@ Requirements: Node.js 20+ and a Cloudflare account.
 ```bash
 cd worker
 npm install
+npm audit fix
 npx wrangler login
 npx wrangler deploy
 ```
@@ -45,6 +46,7 @@ Copy the deployed Worker URL and paste it into **Settings → API endpoint** in 
 ```bash
 cd worker
 npm install
+npm audit fix
 npm run dev
 ```
 
