@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible problem in LLM Scraper.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping improve LLM Scraper. Please do not include private URLs, credentials, API tokens, or personal data."
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear, concise description of the problem.
+      placeholder: Describe the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to reproduce the issue.
+      placeholder: "1. Open ...\n2. Enter ...\n3. Select ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Website / interface
+        - URL extraction
+        - Markdown / JSON / text output
+        - Copy / download
+        - Cloudflare Worker API
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "Chrome on Android 17"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or relevant logs
+      description: Remove tokens, private URLs, and personal information before sharing.
+      render: text
