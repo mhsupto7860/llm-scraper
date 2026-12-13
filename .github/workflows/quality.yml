@@ -19,6 +19,9 @@ jobs:
       - name: Install Worker dependencies
         working-directory: worker
         run: npm install
+      - name: Apply compatible dependency security fixes
+        working-directory: worker
+        run: npm audit fix
       - name: Check frontend JavaScript syntax
         run: node --check docs/app.js
       - name: Check Worker JavaScript syntax
