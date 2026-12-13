@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Turn public web pages into clean Markdown, JSON, and text for LLM workflows.">
+  <title>LLM Scraper — AI-Ready Web Extractor</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="LLM Scraper home"><span class="brand-mark">L</span><span>LLM <b>Scraper</b><small>BY SUPTO</small></span></a>
+      <div class="top-actions"><span class="status"><i></i> No AI key required</span><button class="icon-btn" id="settingsBtn" aria-label="Open settings" title="Settings">⚙</button></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> OPEN-SOURCE WEB EXTRACTION</div>
+        <h1>From messy web pages<br><em>to LLM-ready data.</em></h1>
+        <p>Extract clean content from public URLs. Convert it to Markdown, JSON, or plain text — ready for ChatGPT and your favorite AI tools.</p>
+      </section>
+
+      <section class="workspace panel">
+        <form id="extractForm">
+          <label for="urlInput">Website URL</label>
+          <div class="url-row"><span class="url-icon">↗</span><input id="urlInput" type="url" placeholder="https://example.com/article" autocomplete="url" required><button class="primary" id="extractBtn" type="submit">Extract content <span>→</span></button></div>
+          <div class="hint-row"><span>Only public pages you are allowed to access.</span><button type="button" class="text-btn" id="demoBtn">Try sample HTML instead</button></div>
+        </form>
+        <div class="divider"><span>OUTPUT WORKSPACE</span></div>
+        <div class="result-head"><div><span class="mini-label">EXTRACTED CONTENT</span><h2 id="resultTitle">Your clean content will appear here</h2><p id="resultMeta">Enter a public URL to get started.</p></div><span class="ready-pill" id="statePill">READY</span></div>
+        <div class="stats" id="stats" hidden><div><b id="wordCount">0</b><span>Words</span></div><div><b id="tokenCount">0</b><span>Est. tokens</span></div><div><b id="charCount">0</b><span>Characters</span></div></div>
+        <div class="output-toolbar"><div class="tabs" role="tablist" aria-label="Output format"><button class="tab active" data-format="markdown" role="tab" aria-selected="true">Markdown</button><button class="tab" data-format="json" role="tab" aria-selected="false">JSON</button><button class="tab" data-format="text" role="tab" aria-selected="false">Plain text</button></div><div class="output-actions"><button class="secondary" id="copyBtn" disabled>Copy</button><button class="secondary" id="downloadBtn" disabled>↓ Download</button></div></div>
+        <div class="code-wrap"><pre id="output" aria-live="polite"><code>Waiting for a URL…
+
+Your extracted Markdown, JSON, or plain text will show here.</code></pre></div>
+        <div class="error" id="errorBox" role="alert" hidden></div>
+      </section>
+
+      <section class="feature-grid">
+        <article class="feature panel"><span>01</span><h3>Clean extraction</h3><p>Focus on the main readable content and reduce page clutter.</p></article>
+        <article class="feature panel"><span>02</span><h3>LLM-friendly formats</h3><p>Switch between Markdown, structured JSON, and plain text.</p></article>
+        <article class="feature panel"><span>03</span><h3>Private by design</h3><p>No AI API key, account, or analytics tracker is built in.</p></article>
+      </section>
+    </main>
+    <footer><span>LLM Scraper <span class="muted">· Open source · MIT License</span></span><a href="https://github.com/mhsupto7860/llm-scraper" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-head"><div><span class="mini-label">CONFIGURATION</span><h2>Settings</h2></div><button class="icon-btn" aria-label="Close settings">×</button></form>
+    <label for="apiInput">Extraction API endpoint</label><input id="apiInput" type="url" placeholder="https://your-worker.workers.dev">
+    <p class="dialog-note">Deploy the Cloudflare Worker and paste its base URL here. Leave empty to use sample HTML mode only.</p>
+    <div class="dialog-actions"><button class="secondary" id="clearApiBtn" type="button">Clear</button><button class="primary" id="saveSettingsBtn" type="button">Save settings</button></div>
+  </dialog>
+  <script src="./app.js" defer></script>
+</body>
+</html>
