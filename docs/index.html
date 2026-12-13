@@ -26,7 +26,7 @@
         <form id="extractForm">
           <label for="urlInput">Website URL</label>
           <div class="url-row"><span class="url-icon">↗</span><input id="urlInput" type="url" placeholder="https://example.com/article" autocomplete="url" required><button class="primary" id="extractBtn" type="submit">Extract content <span>→</span></button></div>
-          <div class="hint-row"><span>Only public pages you are allowed to access.</span><button type="button" class="text-btn" id="demoBtn">Try sample HTML instead</button></div>
+          <div class="hint-row"><span>Only public pages you are allowed to access.</span><button type="button" class="text-btn" id="demoBtn">Try sample HTML</button></div><details class="html-input"><summary>Or paste HTML source to convert locally</summary><textarea id="htmlInput" rows="7" placeholder="Paste HTML source here…"></textarea><button type="button" class="secondary" id="convertHtmlBtn">Convert pasted HTML</button></details>
         </form>
         <div class="divider"><span>OUTPUT WORKSPACE</span></div>
         <div class="result-head"><div><span class="mini-label">EXTRACTED CONTENT</span><h2 id="resultTitle">Your clean content will appear here</h2><p id="resultMeta">Enter a public URL to get started.</p></div><span class="ready-pill" id="statePill">READY</span></div>
