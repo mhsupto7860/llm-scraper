@@ -1,4 +1,5 @@
 name: Deploy LLM Scraper to GitHub Pages
+# Each fresh push creates a clean Pages artifact; avoid rerunning failed runs with stale artifacts.
 on:
   push:
     branches: [main]
