@@ -29,7 +29,7 @@ Turn public web pages into clean Markdown, structured JSON, or plain text for us
 
 ## Deploy the API
 
-Requirements: Node.js 22.12+ (Node.js 24 recommended) and a Cloudflare account.
+Requirements: Node.js 22.19+ (Node.js 24 recommended) and a Cloudflare account.
 
 ```bash
 cd worker
