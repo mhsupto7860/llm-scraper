@@ -1,0 +1,8 @@
+name = "llm-scraper-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://mhsupto7860.github.io"
+MAX_RESPONSE_BYTES = "2000000"
