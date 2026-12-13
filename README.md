@@ -10,23 +10,24 @@ Turn public web pages into clean Markdown, structured JSON, or plain text for us
 - Export Markdown, JSON, or plain text.
 - Preserve headings, links, lists, tables, and code blocks where possible.
 - Copy output or download it as a file.
-- Show title, description, canonical URL, word count, and estimated token count.
-- Responsive dark interface with accessible controls.
-- No account, tracking, or AI API key required.
+- Show title, description, author, publication date, word count, and estimated token count.
+- Responsive dark interface.
+- No account, analytics tracker, or AI API key required.
 
 ## Architecture
 
 - `/docs`: static frontend, deployable with GitHub Pages.
 - `/worker`: Cloudflare Worker API for server-side fetching and extraction.
-- Frontend can also run in demo mode using pasted HTML when no API is configured.
+- Sample HTML mode works without deploying the API.
 
-## Quick start
+## Publish the frontend with GitHub Pages
 
-1. Open `docs/index.html` locally or publish the `docs` folder with GitHub Pages.
-2. To enable URL extraction, deploy the Worker in `worker/` (instructions below).
-3. Set the Worker URL in the frontend's API settings.
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch `main` and folder `/docs`, then save.
+4. Wait for GitHub Pages to publish the site.
 
-### Deploy the API
+## Deploy the API
 
 Requirements: Node.js 20+ and a Cloudflare account.
 
@@ -37,7 +38,7 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Copy the deployed Worker URL and paste it into **Settings → API endpoint** in the app.
+Copy the deployed Worker URL and paste it into **Settings → API endpoint** in the app. The default allowed frontend origin is `https://mhsupto7860.github.io`. Update `ALLOWED_ORIGINS` in `worker/wrangler.toml` if you use a custom domain. For local testing, set it to your local frontend origin as needed.
 
 ### Local development
 
@@ -45,9 +46,9 @@ Copy the deployed Worker URL and paste it into **Settings → API endpoint** in 
 cd worker
 npm install
 npm run dev
-``
+```
 
-The API listens on the local URL shown by Wrangler (normally `http://localhost:8787`).
+Wrangler prints the local API URL (normally `http://localhost:8787`).
 
 ## API
 
@@ -57,7 +58,7 @@ Returns service status.
 
 ### `POST /api/extract`
 
-JSON request:
+Request:
 
 ```json
 { "url": "https://example.com/article" }
@@ -82,23 +83,23 @@ Success response:
 }
 ```
 
-## Security notes
+## Security and responsible use
 
-This project is intended for public pages you are allowed to access. The API:
-- accepts only HTTP and HTTPS URLs;
-- rejects localhost, private, link-local, and reserved IP literals;
+Use this tool only for public pages you are allowed to access. The API:
+- accepts only HTTP and HTTPS URLs and rejects URL credentials;
+- rejects localhost, local hostnames, and all IP-literal destinations;
 - disables automatic redirects and validates every redirect destination;
-- limits redirects, response size, content type, and request duration;
-- does not execute page JavaScript, bypass logins, CAPTCHAs, or paywalls;
-- applies basic rate limiting and restrictive CORS configuration.
+- limits redirect count, response size, content type, and fetch duration;
+- does not execute page JavaScript or bypass logins, CAPTCHAs, or paywalls;
+- restricts browser origins using the `ALLOWED_ORIGINS` setting.
 
-**Deployment hardening:** hostname DNS rebinding and infrastructure-level abuse controls require edge/network protections beyond application URL checks. Deploy behind Cloudflare controls, configure allowed origins, and monitor usage before exposing a public instance. Do not treat this starter as a guarantee against every SSRF technique.
+**Important deployment hardening:** application-level hostname checks alone cannot guarantee protection against DNS rebinding or every infrastructure-level SSRF technique. This starter does not include a built-in persistent rate limiter. Before exposing a public API, configure Cloudflare rate limiting/WAF rules, monitor usage, and apply appropriate network egress controls. Do not treat this starter as a guarantee against every SSRF technique.
 
 ## Limitations
 
 - JavaScript-rendered pages may not expose their full content.
 - Login-protected, CAPTCHA-protected, and paywalled pages are not supported.
-- Extraction quality depends on the source HTML.
+- Extraction quality depends on source HTML and page structure.
 - Token count is an estimate, not a model-specific tokenizer result.
 
 ## License
