@@ -12,18 +12,39 @@ function toMarkdown(html){
   if(n.nodeType===Node.TEXT_NODE)return n.nodeValue.replace(/\s+/g,' ');
   if(n.nodeType!==Node.ELEMENT_NODE)return '';
   const t=n.tagName.toLowerCase(),v=Array.from(n.childNodes).map(walk).join('');
-  if(/^h[1-6]$/.test(t))return '\n\n'+'#'.repeat(+t[1])+' '+v.trim()+'\n\n';
-  if(t==='p')return '\n\n'+v.trim()+'\n\n';
-  if(t==='li')return '\n- '+v.trim();
-  if(t==='ul'||t==='ol')return v+'\n\n';
-  if(t==='br')return '\n';
+  if(/^h[1-6]$/.test(t))return '
+
+'+'#'.repeat(+t[1])+' '+v.trim()+'
+
+';
+  if(t==='p')return '
+
+'+v.trim()+'
+
+';
+  if(t==='li')return '
+- '+v.trim();
+  if(t==='ul'||t==='ol')return v+'
+
+';
+  if(t==='br')return '
+';
   if(t==='strong'||t==='b')return '**'+v.trim()+'**';
   if(t==='em'||t==='i')return '*'+v.trim()+'*';
   if(t==='a'){const h=n.getAttribute('href');try{const u=new URL(h,document.baseURI);return ['http:','https:','mailto:'].includes(u.protocol)?'['+v.trim()+']('+u.href+')':v;}catch{return v;}}
-  if(t==='blockquote')return '\n\n> '+v.trim()+'\n\n';
+  if(t==='blockquote')return '
+
+> '+v.trim()+'
+
+';
   return v;
  }
- return walk(root).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ return walk(root).replace(/[ \t]+
+/g,'
+').replace(/
+{3,}/g,'
+
+').trim();
 }
 function makeData(md,title,description,url){
  const content=md.replace(/[#>*_\[\]()~-]/g,' ').replace(/\s+/g,' ').trim(),words=content?content.split(' ').length:0;
@@ -46,7 +67,8 @@ async function extract(url){
  finally{$('extractBtn').disabled=false;$('extractBtn').innerHTML='Extract content <span>→</span>';}
 }
 $('extractForm').addEventListener('submit',e=>{e.preventDefault();try{const u=new URL($('urlInput').value.trim());if(!['http:','https:'].includes(u.protocol))throw Error();extract(u.href);}catch{$('errorBox').textContent='Please enter a valid HTTP or HTTPS URL.';$('errorBox').hidden=false;}});
-$('demoBtn').addEventListener('click',()=>{state.data=makeData(toMarkdown(sample),'Why clean data matters','Sample extraction preview.','Sample HTML');state.format='markdown';status('SAMPLE READY');render();});\n$('convertHtmlBtn').addEventListener('click',()=>{const source=$('htmlInput').value.trim();if(!source){$('errorBox').textContent='Paste some HTML source first.';$('errorBox').hidden=false;return;}const parsed=new DOMParser().parseFromString(source,'text/html'),md=toMarkdown(source);if(!md){$('errorBox').textContent='No readable content found in the supplied HTML.';$('errorBox').hidden=false;return;}state.data=makeData(md,parsed.querySelector('meta[property=\"og:title\"]')?.content||parsed.title,'HTML converted locally.','Pasted HTML');state.format='markdown';status('HTML CONVERTED');$('errorBox').hidden=true;render();});
+$('demoBtn').addEventListener('click',()=>{state.data=makeData(toMarkdown(sample),'Why clean data matters','Sample extraction preview.','Sample HTML');state.format='markdown';status('SAMPLE READY');render();});
+$('convertHtmlBtn').addEventListener('click',()=>{const source=$('htmlInput').value.trim();if(!source){$('errorBox').textContent='Paste some HTML source first.';$('errorBox').hidden=false;return;}const parsed=new DOMParser().parseFromString(source,'text/html'),md=toMarkdown(source);if(!md){$('errorBox').textContent='No readable content found in the supplied HTML.';$('errorBox').hidden=false;return;}state.data=makeData(md,parsed.querySelector('meta[property=\"og:title\"]')?.content||parsed.title,'HTML converted locally.','Pasted HTML');state.format='markdown';status('HTML CONVERTED');$('errorBox').hidden=true;render();});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{state.format=b.dataset.format;render();}));
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output());$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy',1300);}catch{$('errorBox').textContent='Clipboard unavailable. Select and copy manually.';$('errorBox').hidden=false;}});
 $('downloadBtn').addEventListener('click',()=>{const ext={markdown:'md',json:'json',text:'txt'}[state.format],blob=new Blob([output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='llm-scraper-output.'+ext;a.click();URL.revokeObjectURL(a.href);});
