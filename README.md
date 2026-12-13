@@ -12,7 +12,7 @@ Turn public web pages into clean Markdown, structured JSON, or plain text for us
 - Copy output or download it as a file.
 - Show title, description, author, publication date, word count, and estimated token count.
 - Responsive dark interface.
-- No account, analytics tracker, or AI API key required.
+- No AI API key or analytics tracker required. The configured Worker receives the URL and fetches the public page; deployers should review the privacy and logging behavior of their own Worker instance.
 
 ## Architecture
 
