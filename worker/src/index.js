@@ -2,7 +2,7 @@ import { Readability } from '@mozilla/readability';
 import { parseHTML } from 'linkedom';
 import TurndownService from 'turndown';
 
-const DEFAULT_MAX_BYTES=2_000_000, MAX_REDIRECTS=3, MAX_URL=2048, FETCH_TIMEOUT_MS=12000;
+const DEFAULT_MAX_BYTES=2_000_000, MAX_REDIRECTS=3, MAX_URL=2048, FETCH_TIMEOUT_MS=25000;
 function maxBytes(env){const n=Number(env?.MAX_RESPONSE_BYTES);return Number.isSafeInteger(n)&&n>0?Math.min(n,10_000_000):DEFAULT_MAX_BYTES;}
 const BLOCKED=new Set(['localhost','localhost.localdomain','metadata.google.internal']);
 function blockedHost(host){
