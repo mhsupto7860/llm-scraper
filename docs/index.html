@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <div class="shell">
     <header class="topbar">
@@ -39,8 +40,8 @@
         <div class="workspace-divider"><span>OUTPUT</span><span class="divider-line"></span><span class="workspace-mark">02 <i>/</i> RESULTS</span></div>
         <div class="result-head"><div><span class="section-kicker">YOUR CONTENT</span><h2 id="resultTitle">Your clean content will appear here</h2><p id="resultMeta">Enter a public URL to get started.</p></div><span class="ready-pill" id="statePill"><i></i> READY</span></div>
         <div class="stats" id="stats" hidden><div><b id="wordCount">0</b><span>Words</span></div><div><b id="tokenCount">0</b><span>Estimated tokens</span></div><div><b id="charCount">0</b><span>Characters</span></div></div>
-        <div class="output-toolbar"><div class="tabs" role="tablist" aria-label="Output format"><button class="tab active" data-format="markdown" role="tab" aria-selected="true">Markdown</button><button class="tab" data-format="json" role="tab" aria-selected="false">JSON</button><button class="tab" data-format="text" role="tab" aria-selected="false">Plain text</button></div><div class="output-actions"><button class="secondary" id="copyBtn" disabled><span>▣</span> Copy</button><button class="secondary" id="downloadBtn" disabled><span>↓</span> Download</button></div></div>
-        <div class="code-wrap"><div class="code-header"><span><i></i><i></i><i></i></span><span id="codeLabel">MARKDOWN PREVIEW</span><span class="code-language">OUTPUT</span></div><pre id="output" aria-live="polite"><code>Waiting for a URL…\n\nYour extracted Markdown, JSON, or plain text will show here.</code></pre></div>
+        <div class="output-toolbar"><div class="tabs" role="tablist" aria-label="Output format"><button class="tab active" id="tabMarkdown" data-format="markdown" role="tab" aria-controls="outputPanel" aria-selected="true" tabindex="0">Markdown</button><button class="tab" id="tabJson" data-format="json" role="tab" aria-controls="outputPanel" aria-selected="false" tabindex="-1">JSON</button><button class="tab" id="tabText" data-format="text" role="tab" aria-controls="outputPanel" aria-selected="false" tabindex="-1">Plain text</button></div><div class="output-actions"><button class="secondary" id="copyBtn" disabled><span>▣</span> Copy</button><button class="secondary" id="downloadBtn" disabled><span>↓</span> Download</button></div></div>
+        <div class="code-wrap" id="outputPanel" role="tabpanel" aria-labelledby="tabMarkdown" tabindex="0"><div class="code-header"><span><i></i><i></i><i></i></span><span id="codeLabel">MARKDOWN PREVIEW</span><span class="code-language">OUTPUT</span></div><pre id="output" aria-live="polite"><code>Waiting for a URL…\n\nYour extracted Markdown, JSON, or plain text will show here.</code></pre></div>
         <div class="error" id="errorBox" role="alert" hidden></div>
         <div class="workspace-foot"><span> <i>✳</i> Your content stays in your workflow.</span><span>Extraction runs through the configured API.</span></div>
       </section>
