@@ -19,9 +19,6 @@ jobs:
       - name: Install Worker dependencies
         working-directory: worker
         run: npm install
-      - name: Apply compatible dependency security fixes
-        working-directory: worker
-        run: npm audit fix
       - name: Check frontend JavaScript syntax
         run: node --check docs/app.js
       - name: Check Worker JavaScript syntax
@@ -29,9 +26,7 @@ jobs:
         run: node --check src/index.js
       - name: Audit dependency vulnerabilities
         working-directory: worker
-        run: |
-          npm audit --json > audit.json || true
-          node -e "const a=require('./audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(name + ': ' + v.severity + ', fix=' + JSON.stringify(v.fixAvailable))"
+        run: npm audit --audit-level=low
       - name: Run Worker tests
         working-directory: worker
         run: npm test
