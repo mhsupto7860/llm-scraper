@@ -77,7 +77,7 @@ export default {
   if(path!=='/api/extract'||request.method!=='POST')return reply({success:false,error:'Not found.'},404,headers);
   const origin=request.headers.get('Origin')||'', allowed=(env.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);
   if(origin&&!allowed.includes(origin))return reply({success:false,error:'Origin not allowed.'},403,headers);
-  let body;try{body=await request.json();}catch{return reply({success:false,error:'Request body must be valid JSON.'},400,headers);}
+  const length=Number(request.headers.get('Content-Length')||0);\n  if(length>8192)return reply({success:false,error:'Request body is too large.'},413,headers);\n  let body;try{body=await request.json();}catch{return reply({success:false,error:'Request body must be valid JSON.'},400,headers);}
   try{
    const target=validateUrl(body?.url),page=await fetchPage(target),data=extract(page.html,page.url);
    return reply({success:true,data},200,headers);
