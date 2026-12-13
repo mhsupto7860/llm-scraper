@@ -63,7 +63,15 @@ function extract(html,url){
  const parsed=parseHTML('<html><body>'+htmlContent+'</body></html>');
  const td=new TurndownService({headingStyle:'atx',codeBlockStyle:'fenced',bulletListMarker:'-'});
  td.addRule('safeLinks',{filter:'a',replacement:(content,node)=>{const href=node.getAttribute('href')||'';try{const target=new URL(href,url);return ['http:','https:'].includes(target.protocol)?'['+content+']('+target.href+')':content;}catch{return content;}}});
- const markdown=td.turndown(parsed.document.body||parsed.document).replace(/\n{3,}/g,'\n\n').trim();
+ const previousDocument=globalThis.document;
+ let markdown;
+ try{
+  globalThis.document=parsed.document;
+  markdown=td.turndown(parsed.document.body||parsed.document).replace(/\n{3,}/g,'\n\n').trim();
+ }finally{
+  if(previousDocument===undefined)delete globalThis.document;
+  else globalThis.document=previousDocument;
+ }
  const content=(parsed.document.body?.textContent||article?.textContent||'').replace(/\s+/g,' ').trim();
  if(!content&&!markdown)throw Error('No readable content found on this page.');
  const words=content?content.split(/\s+/).length:0;
