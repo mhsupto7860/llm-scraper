@@ -34,7 +34,9 @@ function makeData(md,title,description,url){
 }
 function output(){if(!state.data)return '';return state.format==='json'?JSON.stringify(state.data,null,2):state.format==='text'?state.data.content:state.data.markdown;}
 function render(){
- $('output').textContent=output()||'Waiting for a URL…';$('copyBtn').disabled=$('downloadBtn').disabled=!state.data;
+ $('output').textContent=output()||'Waiting for a URL…';
+ const labels={markdown:'MARKDOWN PREVIEW',json:'JSON PREVIEW',text:'PLAIN TEXT PREVIEW'};
+ $('codeLabel').textContent=labels[state.format]||'OUTPUT PREVIEW';$('copyBtn').disabled=$('downloadBtn').disabled=!state.data;
  document.querySelectorAll('.tab').forEach(b=>{const a=b.dataset.format===state.format;b.classList.toggle('active',a);b.setAttribute('aria-selected',String(a));});
  if(state.data){const d=state.data;$('resultTitle').textContent=d.title;$('resultMeta').textContent=d.url;$('stats').hidden=false;$('wordCount').textContent=d.wordCount.toLocaleString();$('tokenCount').textContent=d.estimatedTokens.toLocaleString();$('charCount').textContent=d.content.length.toLocaleString();}
 }
