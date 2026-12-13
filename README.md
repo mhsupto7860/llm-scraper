@@ -34,19 +34,17 @@ Requirements: Node.js 22.19+ (Node.js 24 recommended) and a Cloudflare account.
 ```bash
 cd worker
 npm install
-npm audit fix
 npx wrangler login
 npx wrangler deploy
 ```
 
-Copy the deployed Worker URL and paste it into **Settings → API endpoint** in the app. The default allowed frontend origin is `https://mhsupto7860.github.io`. Update `ALLOWED_ORIGINS` in `worker/wrangler.toml` if you use a custom domain. For local testing, set it to your local frontend origin as needed.
+Copy the deployed Worker URL and paste it into **Settings → API endpoint** in the app. Avoid running `npm audit fix` blindly; review dependency updates, then run `npm audit` and `npm test` before deploying. The default allowed frontend origin is `https://mhsupto7860.github.io`. Update `ALLOWED_ORIGINS` in `worker/wrangler.toml` if you use a custom domain. For local testing, set it to your local frontend origin as needed.
 
 ### Local development
 
 ```bash
 cd worker
 npm install
-npm audit fix
 npm run dev
 ```
 
