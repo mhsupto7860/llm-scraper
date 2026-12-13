@@ -1,7 +1,8 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const state={data:null,format:'markdown',api:localStorage.getItem('llm-scraper-api')||''};
+const DEFAULT_API='https://llm-scraper-api.s17217269906.workers.dev';
+const state={data:null,format:'markdown',api:localStorage.getItem('llm-scraper-api')||DEFAULT_API};
 const sample='<main><article><h1>Why clean data matters</h1><p>Large language models work better when input is focused and structured.</p><h2>Useful formats</h2><ul><li>Markdown keeps document structure.</li><li>JSON supports predictable workflows.</li><li>Plain text is easy to paste.</li></ul></article></main>';
 function status(t,c=''){ $('statePill').textContent=t;$('statePill').className='ready-pill '+c; }
 function toMarkdown(html){
@@ -53,6 +54,6 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{sta
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output());$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy',1300);}catch{$('errorBox').textContent='Clipboard unavailable. Select and copy manually.';$('errorBox').hidden=false;}});
 $('downloadBtn').addEventListener('click',()=>{const ext={markdown:'md',json:'json',text:'txt'}[state.format],blob=new Blob([output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='llm-scraper-output.'+ext;a.click();URL.revokeObjectURL(a.href);});
 $('settingsBtn').addEventListener('click',()=>{$('apiInput').value=state.api;$('settingsDialog').showModal();});
-$('saveSettingsBtn').addEventListener('click',()=>{const raw=$('apiInput').value.trim();if(raw){try{const u=new URL(raw);if(!['https:','http:'].includes(u.protocol))throw Error();state.api=u.origin;}catch{alert('Enter a valid API base URL.');return;}}else state.api='';localStorage.setItem('llm-scraper-api',state.api);$('settingsDialog').close();});
+$('saveSettingsBtn').addEventListener('click',()=>{const raw=$('apiInput').value.trim();if(raw){try{const u=new URL(raw);if(!['https:','http:'].includes(u.protocol))throw Error();state.api=u.origin;}catch{alert('Enter a valid API base URL.');return;}}else state.api=DEFAULT_API;localStorage.setItem('llm-scraper-api',state.api);$('settingsDialog').close();});
 $('clearApiBtn').addEventListener('click',()=>{$('apiInput').value='';});
 })();
