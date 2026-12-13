@@ -7,6 +7,7 @@ button,input,textarea{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 a{color:inherit}
+.skip-link{position:fixed;top:10px;left:10px;z-index:20;padding:10px 14px;border-radius:8px;background:var(--mint);color:#071711;font-size:12px;font-weight:700;transform:translateY(-150%);transition:transform .2s}.skip-link:focus{transform:translateY(0)}
 .ambient{position:absolute;pointer-events:none;filter:blur(90px);opacity:.13;border-radius:50%;z-index:-1}.ambient-one{width:280px;height:280px;background:#7ddfc1;top:360px;left:-180px}.ambient-two{width:260px;height:260px;background:#8c9fff;top:900px;right:-180px}
 .shell{max-width:1120px;margin:auto;padding:0 28px}
 .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-soft);gap:24px}
