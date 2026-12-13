@@ -6,45 +6,25 @@ const sample='<main><article><h1>Why clean data matters</h1><p>Large language mo
 function status(t,c=''){ $('statePill').textContent=t;$('statePill').className='ready-pill '+c; }
 function toMarkdown(html){
  const d=new DOMParser().parseFromString(html,'text/html');
- d.querySelectorAll('script,style,noscript,nav,footer,header,aside,form,button,iframe').forEach(n=>n.remove());
+ d.querySelectorAll('script,style,noscript,nav,footer,header,aside,form,button,iframe,svg').forEach(n=>n.remove());
  const root=d.querySelector('article,main,[role="main"]')||d.body;
  function walk(n){
   if(n.nodeType===Node.TEXT_NODE)return n.nodeValue.replace(/\s+/g,' ');
   if(n.nodeType!==Node.ELEMENT_NODE)return '';
   const t=n.tagName.toLowerCase(),v=Array.from(n.childNodes).map(walk).join('');
-  if(/^h[1-6]$/.test(t))return '
-
-'+'#'.repeat(+t[1])+' '+v.trim()+'
-
-';
-  if(t==='p')return '
-
-'+v.trim()+'
-
-';
-  if(t==='li')return '
-- '+v.trim();
-  if(t==='ul'||t==='ol')return v+'
-
-';
-  if(t==='br')return '
-';
+  if(/^h[1-6]$/.test(t))return '\n\n'+'#'.repeat(+t[1])+' '+v.trim()+'\n\n';
+  if(t==='p')return '\n\n'+v.trim()+'\n\n';
+  if(t==='li')return '\n- '+v.trim();
+  if(t==='ul'||t==='ol')return v+'\n\n';
+  if(t==='br')return '\n';
   if(t==='strong'||t==='b')return '**'+v.trim()+'**';
   if(t==='em'||t==='i')return '*'+v.trim()+'*';
-  if(t==='a'){const h=n.getAttribute('href');try{const u=new URL(h,document.baseURI);return ['http:','https:','mailto:'].includes(u.protocol)?'['+v.trim()+']('+u.href+')':v;}catch{return v;}}
-  if(t==='blockquote')return '
-
-> '+v.trim()+'
-
-';
+  if(t==='a'){const h=n.getAttribute('href');try{const u=new URL(h,d.baseURI);return ['http:','https:','mailto:'].includes(u.protocol)?'['+v.trim()+']('+u.href+')':v;}catch{return v;}}
+  if(t==='blockquote')return '\n\n> '+v.trim()+'\n\n';
+  if(t==='pre')return '\n\n    '+n.textContent.trim().replace(/\n/g,'\n    ')+'\n\n';
   return v;
  }
- return walk(root).replace(/[ \t]+
-/g,'
-').replace(/
-{3,}/g,'
-
-').trim();
+ return walk(root).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 function makeData(md,title,description,url){
  const content=md.replace(/[#>*_\[\]()~-]/g,' ').replace(/\s+/g,' ').trim(),words=content?content.split(' ').length:0;
@@ -68,7 +48,7 @@ async function extract(url){
 }
 $('extractForm').addEventListener('submit',e=>{e.preventDefault();try{const u=new URL($('urlInput').value.trim());if(!['http:','https:'].includes(u.protocol))throw Error();extract(u.href);}catch{$('errorBox').textContent='Please enter a valid HTTP or HTTPS URL.';$('errorBox').hidden=false;}});
 $('demoBtn').addEventListener('click',()=>{state.data=makeData(toMarkdown(sample),'Why clean data matters','Sample extraction preview.','Sample HTML');state.format='markdown';status('SAMPLE READY');render();});
-$('convertHtmlBtn').addEventListener('click',()=>{const source=$('htmlInput').value.trim();if(!source){$('errorBox').textContent='Paste some HTML source first.';$('errorBox').hidden=false;return;}const parsed=new DOMParser().parseFromString(source,'text/html'),md=toMarkdown(source);if(!md){$('errorBox').textContent='No readable content found in the supplied HTML.';$('errorBox').hidden=false;return;}state.data=makeData(md,parsed.querySelector('meta[property=\"og:title\"]')?.content||parsed.title,'HTML converted locally.','Pasted HTML');state.format='markdown';status('HTML CONVERTED');$('errorBox').hidden=true;render();});
+$('convertHtmlBtn').addEventListener('click',()=>{const source=$('htmlInput').value.trim();if(!source){$('errorBox').textContent='Paste some HTML source first.';$('errorBox').hidden=false;return;}const parsed=new DOMParser().parseFromString(source,'text/html'),md=toMarkdown(source);if(!md){$('errorBox').textContent='No readable content found in the supplied HTML.';$('errorBox').hidden=false;return;}state.data=makeData(md,parsed.querySelector('meta[property="og:title"]')?.content||parsed.title,'HTML converted locally.','Pasted HTML');state.format='markdown';status('HTML CONVERTED');$('errorBox').hidden=true;render();});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{state.format=b.dataset.format;render();}));
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output());$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy',1300);}catch{$('errorBox').textContent='Clipboard unavailable. Select and copy manually.';$('errorBox').hidden=false;}});
 $('downloadBtn').addEventListener('click',()=>{const ext={markdown:'md',json:'json',text:'txt'}[state.format],blob=new Blob([output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='llm-scraper-output.'+ext;a.click();URL.revokeObjectURL(a.href);});
